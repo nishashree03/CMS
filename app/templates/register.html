@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Fixora - Complaint Management System</title>
+    <link href="{% static 'images/favicon.ico'%}" rel="icon" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Primary Colors */
+            --primary-50: #f0f7ff;
+            --primary-100: #e0f2fe;
+            --primary-200: #bae6fd;
+            --primary-300: #7dd3fc;
+            --primary-400: #38bdf8;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --primary-800: #075985;
+            --primary-900: #0c4a6e;
+            
+            /* Neutral Colors */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-600: #4b5563;
+            --neutral-700: #374151;
+            --neutral-800: #1f2937;
+            --neutral-900: #111827;
+            
+            /* Semantic Colors */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --transition: all 0.2s ease-in-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: var(--neutral-800);
+            line-height: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .register-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-header img {
+            height: 60px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .form-header h1 {
+            background: linear-gradient(90deg, var(--primary-500), var(--primary-700));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .form-header p {
+            color: var(--neutral-600);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--neutral-700);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.9375rem;
+        }
+        
+        .form-control, .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            color: var(--neutral-800);
+            background-color: white;
+            transition: var(--transition);
+            height: auto;
+            background-position: left 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-300);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            outline: none;
+        }
+        
+        .input-group-text {
+            background-color: var(--neutral-50);
+            border: 1px solid var(--neutral-200);
+            border-right: none;
+            color: var(--neutral-500);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius) 0 0 var(--radius);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            border: none;
+            color: white;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin: 1.5rem 0 1rem;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(14, 165, 233, 0.25);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px -1px rgba(14, 165, 233, 0.2);
+        }
+        
+        .btn-google {
+            background: #ffffff;
+            color: #5f6368;
+            border: 1px solid #dadce0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-google:hover {
+            background: #f8f9fa;
+            color: #3c4043;
+            border-color: #d2e3fc;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-google img {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--neutral-400);
+            font-size: 0.875rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+        
+        .divider:not(:empty)::before {
+            margin-right: 1rem;
+        }
+        
+        .divider:not(:empty)::after {
+            margin-left: 1rem;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--neutral-600);
+            font-size: 0.9375rem;
+        }
+        
+        .form-footer a {
+            color: var(--primary-600);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .form-footer a:hover {
+            color: var(--primary-700);
+            text-decoration: underline;
+        }
+        
+        /* Form validation */
+        .was-validated .form-control:valid,
+        .was-validated .form-control.is-valid,
+        .form-control.is-valid {
+            border-color: var(--success);
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2310b981' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+        
+        .was-validated .form-control:invalid,
+        .was-validated .form-control.is-invalid,
+        .form-control.is-invalid {
+            border-color: var(--danger);
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23ef4444'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23ef4444' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+        
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.8125rem;
+            color: var(--danger);
+        }
+        
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+        
+        /* Password toggle */
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle-btn {
+            position: absolute;
+            top: 50%;
+            right: 0.75rem;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--neutral-500);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .password-toggle-btn:hover {
+            background-color: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 767.98px) {
+            .register-container {
+                padding: 1.5rem;
+            }
+            
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-header p {
+                font-size: 0.9375rem;
+            }
+        }
+        
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            }
+            
+            .register-container {
+                background-color: var(--neutral-800);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            }
+            
+            .form-header h1 {
+                background: linear-gradient(90deg, var(--primary-400), var(--primary-300));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            
+            .form-header p {
+                color: var(--neutral-300);
+            }
+            
+            .form-label {
+                color: var(--neutral-200);
+            }
+            
+            .form-control, .form-select {
+                background-color: var(--neutral-700);
+                border-color: var(--neutral-600);
+                color: var(--neutral-100);
+            }
+            
+            .form-control:focus, .form-select:focus {
+                border-color: var(--primary-500);
+                background-color: var(--neutral-700);
+                box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+            }
+            
+            .form-control::placeholder {
+                color: var(--neutral-400);
+                opacity: 1;
+            }
+            
+            .input-group-text {
+                background-color: var(--neutral-700);
+                border-color: var(--neutral-600);
+                color: var(--neutral-300);
+            }
+            
+            .btn-primary {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+            }
+            
+            .btn-google {
+                background-color: var(--neutral-700);
+                border-color: var(--neutral-600);
+                color: var(--neutral-100);
+            }
+            
+            .btn-google:hover {
+                background-color: var(--neutral-600);
+                border-color: var(--neutral-500);
+            }
+            
+            .divider {
+                color: var(--neutral-500);
+            }
+            
+            .divider::before,
+            .divider::after {
+                border-bottom-color: var(--neutral-700);
+            }
+            
+            .form-footer {
+                color: var(--neutral-300);
+            }
+            
+            .form-footer a {
+                color: var(--primary-400);
+            }
+            
+            .form-footer a:hover {
+                color: var(--primary-300);
+            }
+        }
+          
+        
+        .form-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #b7b9cc;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e3e6f0;
+        }
+        
+        .divider:not(:empty)::before {
+            margin-right: 1rem;
+        }
+        
+        .divider:not(:empty)::after {
+            margin-left: 1rem;
+        }
+        
+        /* Custom file upload button */
+        .form-file {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        
+        .form-file-input {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: calc(1.5em + 1.5rem + 2px);
+            margin: 0;
+            opacity: 0;
+        }
+        
+        .form-file-label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1;
+            height: calc(1.5em + 1rem + 2px);
+            padding: 0.5rem 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #6e707e;
+            background-color: #fff;
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+        }
+        
+        .form-file-text {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1;
+            height: calc(1.5em + 1rem + 2px);
+            padding: 0.5rem 1rem;
+            line-height: 1.5;
+            color: #6e707e;
+            background-color: #fff;
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fadeInDown {
+            animation: fadeInDown 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="register-container fadeInDown">
+                    <!-- Messages -->
+                    {% if messages %}
+                        {% for msg in messages %}
+                            <div class="alert alert-{% if msg.level_tag == 'error' %}danger{% else %}{{ msg.level_tag }}{% endif %} alert-dismissible fade show" role="alert">
+                                {{ msg }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Logo and Header -->
+                    <div class="form-header">
+                        <img src="{% static 'images/icon/logo.png' %}" alt="Fixora Logo" class="img-fluid">
+                        <h1>Create Your Account</h1>
+                        <p>Join Fixora today and start managing your complaints efficiently</p>
+                    </div>
+                    
+                    <!-- Back to Home Button -->
+                    <div class="mb-4 text-center">
+                        <a href="/" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Home
+                        </a>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <form method="POST" action="" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Username</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="username" name="username" placeholder="Choose a username" required>
+                                        <div class="invalid-feedback">
+                                            Please choose a username.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="firstname" class="form-label">Company Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                        <input type="text" class="form-control" id="firstname" name="firstname" placeholder="Your company name" required>
+                                        <div class="invalid-feedback">
+                                            Please enter your company name.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lastname" class="form-label">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" id="lastname" name="lastname" placeholder="your.email@example.com" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid email address.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="mail" class="form-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        <input type="tel" class="form-control" id="mail" name="mail" placeholder="+1 (123) 456-7890" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid phone number.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="password" name="password" placeholder="Create a password" required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="invalid-feedback">
+                                            Please create a password.
+                                        </div>
+                                    </div>
+                                    <small class="form-text">Use 8 or more characters with a mix of letters, numbers & symbols</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="invalid-feedback">
+                                            Passwords must match.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="country" class="form-label">Country</label>
+                                    <input type="text" class="form-control" id="country" name="country" placeholder="Country" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="state" class="form-label">State</label>
+                                    <input type="text" class="form-control" id="state" name="state" placeholder="State" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city" name="city" placeholder="City" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Company Address</label>
+                            <textarea class="form-control" id="address" name="addr" rows="2" placeholder="Enter your company's full address" required></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="companyType" class="form-label">Company Type</label>
+                                    <select class="form-select" id="companyType" name="ctype" required>
+                                        <option value="" selected disabled>Select company type</option>
+                                        <option value="govt">Government Company</option>
+                                        <option value="pvt">Private Company</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a company type.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="companyLogo" class="form-label">Company Logo</label>
+                                    <input type="file" class="form-control" id="companyLogo" name="image" accept="image/*">
+                                    <div class="form-text">Upload your company logo (optional)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </label>
+                            <div class="invalid-feedback">
+                                You must agree to the terms and conditions.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-2"></i> Create Account
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <p class="mb-0">Already have an account? <a href="/login/" class="text-decoration-none">Sign in</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form validation
+        (function () {
+            'use strict'
+            
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            var forms = document.querySelectorAll('.needs-validation')
+            
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        
+                        // Check if passwords match
+                        const password = document.getElementById('password')
+                        const confirmPassword = document.getElementById('confirmPassword')
+                        if (password.value !== confirmPassword.value) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                            confirmPassword.setCustomValidity('Passwords must match')
+                        } else {
+                            confirmPassword.setCustomValidity('')
+                        }
+                        
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            
+            // Toggle password visibility
+            const togglePasswordButtons = document.querySelectorAll('.toggle-password')
+            
+            togglePasswordButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    const input = this.previousElementSibling
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password'
+                    input.setAttribute('type', type)
+                    
+                    // Toggle the eye / eye slash icon
+                    const icon = this.querySelector('i')
+                    icon.classList.toggle('fa-eye')
+                    icon.classList.toggle('fa-eye-slash')
+                })
+            })
+            
+            // Preview image before upload
+            const companyLogo = document.getElementById('companyLogo')
+            if (companyLogo) {
+                companyLogo.addEventListener('change', function(e) {
+                    const file = this.files[0]
+                    if (file) {
+                        const reader = new FileReader()
+                        reader.onload = function(e) {
+                            // You could add image preview functionality here if needed
+                            console.log('Image selected:', e.target.result)
+                        }
+                        reader.readAsDataURL(file)
+                    }
+                })
+            }
+        })()
+    </script>
+</body>
+</html>

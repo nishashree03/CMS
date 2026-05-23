@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}File Complaint - Fixora{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<style>
+    .complaint-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        margin: 0;
+        width: 100%;
+    }
+    
+    .complaint-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+    
+    .complaint-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .complaint-header h4 {
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+    }
+    
+    .complaint-body {
+        padding: 2rem 2.5rem;
+    }
+    
+    .form-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .form-control, .form-select {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #56baed;
+        box-shadow: 0 0 0 0.25rem rgba(86, 186, 237, 0.25);
+    }
+    
+    .btn-submit {
+        background: #56baed;
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-submit:hover {
+        background: #39ace7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(86, 186, 237, 0.4);
+    }
+    
+    .file-upload {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    
+    .file-upload input[type="file"] {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-left: 270px; min-height: 100vh; background-color: #f8f9fc;">
+    <div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="w-100" style="max-width: 800px; margin: 2rem 0;">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <h4><i class="fas fa-file-alt me-2"></i> File a New Complaint</h4>
+                    </div>
+                    <div class="complaint-body">
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <form action="{% url 'send_query' %}" method="post" class="needs-validation form-container" id="complaintForm">
+                            {% csrf_token %}
+                            
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="row g-4">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Subject <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="subject" name="subject" required 
+                                                   placeholder="Briefly describe your complaint">
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">Priority <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="priority" name="priority" required>
+                                                <option value="" disabled selected>Select priority</option>
+                                                <option value="low">Low</option>
+                                                <option value="medium" selected>Medium</option>
+                                                <option value="high">High</option>
+                                                <option value="critical">Critical</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">Department <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="department" name="department" required>
+                                                <option value="" disabled selected>Select Department</option>
+                                                {% for department in departments %}
+                                                    <option value="{{ department.name }}">{{ department.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">City Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="area" name="area" required>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">Category <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="service" name="service" required>
+                                                <option value="" disabled selected>Select Category</option>
+                                                {% for category in a %}
+                                                    <option value="{{ category.category_name }}">{{ category.category_name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label">Message <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="msg" name="msg" rows="4" required 
+                                              placeholder="Please describe your complaint in detail"></textarea>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label">Location Details <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="addr" name="addr" rows="2" required 
+                                              placeholder="Enter the exact location of the issue (e.g., street name, landmark, building number)"></textarea>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label">Upload Video (Optional)</label>
+                                    <input type="file" class="form-control" id="video" name="video" accept="video/*">
+                                </div>
+                                
+                                <div class="col-12 mt-5 pt-3 text-center">
+                                    <label class="form-label"></label>
+                                    <button type="submit" id="submitBtn" class="btn-submit me-3 px-4">
+                                        <i class="fas fa-paper-plane me-2"></i> Submit Complaint
+                                    </button>
+                                    <a href="{% url 'public_dashboard' %}" class="btn btn-outline-secondary px-4">
+                                        <i class="fas fa-arrow-left me-2 px-2"></i> Back to Dashboard
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('complaintForm');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: 'Confirm Submission',
+                text: 'Are you sure you want to submit this complaint?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#56baed',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, submit it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Disable submit button and show loading state
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Submitting...';
+                    
+                    // Submit the form
+                    const formData = new FormData(form);
+                    
+                    fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                        credentials: 'same-origin'
+                    })
+                    .then(response => {
+                        if (response.redirected) {
+                            Swal.fire({
+                                title: 'Success!',
+                                text: 'Complaint submitted successfully!',
+                                icon: 'success',
+                                confirmButtonColor: '#56baed',
+                                confirmButtonText: 'OK'
+                            }).then(() => {
+                                window.location.href = response.url;
+                            });
+                        } else {
+                            return response.text().then(html => {
+                                // If not a redirect, update the page content
+                                document.documentElement.innerHTML = html;
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred while submitting the form. Please try again.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Submit Complaint';
+                    });
+                }
+            });
+        });
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Add real-time validation
+        const validateField = (field) => {
+            if (field.checkValidity()) {
+                field.classList.remove('is-invalid');
+                field.classList.add('is-valid');
+            } else {
+                field.classList.remove('is-valid');
+                field.classList.add('is-invalid');
+            }
+        };
+        
+        // Add input event listeners to all form fields
+        form.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('input', () => validateField(field));
+            field.addEventListener('change', () => validateField(field));
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+        }, false); // This closing parenthesis and semicolon belong to the original form.addEventListener('submit')
+
+        // Remove the duplicate form.addEventListener('submit') that was causing the issue
+        // The logic has been moved inside the SweetAlert2 confirmation block
+
+        // Ensure form validation is still applied before the SweetAlert2 prompt
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault(); // Prevent default submission if form is invalid
+                event.stopPropagation();
+                form.classList.add('was-validated');
+            }
+        }, false);
+        
+    });
+</script>
+{% endblock %}

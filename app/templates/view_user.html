@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}View User - {{ user_detail.username }}{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">User Details</h4>
+                        <p class="card-category">View user information</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                {% if user_detail.image %}
+                                <img src="{{ user_detail.image.url }}" alt="Profile Image"
+                                    class="img-fluid rounded-circle mb-3"
+                                    style="width: 200px; height: 200px; object-fit: cover;">
+                                {% else %}
+                                <img src="{% static 'images/default-avatar.png' %}" alt="Default Avatar"
+                                    class="img-fluid rounded-circle mb-3"
+                                    style="width: 200px; height: 200px; object-fit: cover;">
+                                {% endif %}
+                                <h4>{{ user_detail.get_full_name|default:user_detail.username }}</h4>
+                                <span
+                                    class="badge {% if user_detail.status == 'Verified' %}badge-success{% else %}badge-warning{% endif %}">
+                                    {{ user_detail.status|default:'Pending' }}
+                                </span>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <th>Employee ID:</th>
+                                            <td>{{ user_detail.employee_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Username:</th>
+                                            <td>{{ user_detail.username }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Email:</th>
+                                            <td>{{ user_detail.email }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Phone:</th>
+                                            <td>{{ user_detail.phone_number|default:'-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>User Type:</th>
+                                            <td>{{ user_detail.user_type }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Date Joined:</th>
+                                            <td>{{ user_detail.date_joined|date:"M d, Y" }}</td>
+                                        </tr>
+                                        <!-- <tr>
+                                            <th>Last Login:</th>
+                                            <td>{{ user_detail.last_login|date:"M d, Y H:i"|default:'Never' }}</td>
+                                        </tr> -->
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12 text-right">
+                                <a href="{% url 'all_users' %}" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-left"></i> Back to Users
+                                </a>
+                                {% if user_detail.status != 'Verified' %}
+                                <a href="{% url 'verify_user' user_id=user_detail.id %}" class="btn btn-success">
+                                    <i class="fa fa-check"></i> Verify User
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'update_user' user_id=user_detail.id %}" class="btn btn-primary">
+                                    <i class="fa fa-edit"></i> Edit User
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

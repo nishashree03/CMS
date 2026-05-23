@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}View Engineer - {{ engineer.username }}{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Engineer Details</h4>
+                        <p class="card-category">View engineer information</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                {% if engineer.image %}
+                                <img src="{{ engineer.image.url }}" alt="Profile Image"
+                                    class="img-fluid rounded-circle mb-3"
+                                    style="width: 200px; height: 200px; object-fit: cover;">
+                                {% else %}
+                                <img src="{% static 'images/default-avatar.png' %}" alt="Default Avatar"
+                                    class="img-fluid rounded-circle mb-3"
+                                    style="width: 200px; height: 200px; object-fit: cover;">
+                                {% endif %}
+                                <h4>{{ engineer.get_full_name|default:engineer.username }}</h4>
+                                <span
+                                    class="badge {% if engineer.status == 'Verified' %}badge-success{% else %}badge-warning{% endif %}">
+                                    {{ engineer.status|default:'Pending' }}
+                                </span>
+                                {% if engineer.specialization %}
+                                <div class="mt-2">
+                                    <span class="badge badge-info">{{ engineer.specialization }}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-8">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <th>Employee ID:</th>
+                                            <td>{{ engineer.employee_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Username:</th>
+                                            <td>{{ engineer.username }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Email:</th>
+                                            <td>{{ engineer.email }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Phone:</th>
+                                            <td>{{ engineer.phone_number|default:'-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Specialization:</th>
+                                            <td>{{ engineer.specialization|default:'-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Address:</th>
+                                            <td>{{ engineer.address|default:'-'|linebreaks }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Date Joined:</th>
+                                            <td>{{ engineer.date_joined|date:"M d, Y" }}</td>
+                                        </tr>
+                                        <!-- <tr>
+                                            <th>Last Login:</th>
+                                            <td>{{ engineer.last_login|date:"M d, Y H:i"|default:'Never' }}</td>
+                                        </tr> -->
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12 text-right">
+                                <a href="{% url 'all_engineers' %}" class="btn btn-secondary">
+                                    <i class="fa fa-arrow-left"></i> Back to Engineers
+                                </a>
+                                {% if engineer.status != 'Verified' %}
+                                <a href="{% url 'verify_engineer' user_id=engineer.id %}" class="btn btn-success">
+                                    <i class="fa fa-check"></i> Verify Engineer
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'update_engineer' user_id=engineer.id %}" class="btn btn-primary">
+                                    <i class="fa fa-edit"></i> Edit Engineer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

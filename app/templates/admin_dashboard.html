@@ -1,0 +1,251 @@
+{% include 'admin_header.html'%}
+<style type="text/css">
+    .stat-card {
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+    .stat-label {
+        font-size: 14px;
+        color: #6c757d;
+        margin: 0;
+    }
+    .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 30px 0 20px;
+        color: #2c3e50;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+    
+    <!-- Summary Stats -->
+    <div class="row">
+        <!-- Total Users -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(52, 152, 219, 0.1); color: #3498db;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="stat-value">{{ total_users }}</h3>
+                    <p class="stat-label">Total Users</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Total Engineers -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(46, 204, 113, 0.1); color: #2ecc71;">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3 class="stat-value">{{ total_engineers }}</h3>
+                    <p class="stat-label">Engineers</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Total Complaints -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(155, 89, 182, 0.1); color: #9b59b6;">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 class="stat-value">{{ total_complaints }}</h3>
+                    <p class="stat-label">Total Complaints</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pending Complaints -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(230, 126, 34, 0.1); color: #e67e22;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="stat-value">{{ pending_complaints }}</h3>
+                    <p class="stat-label">Pending Complaints</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Second Row -->
+    <div class="row mt-4">
+        <!-- In Progress Complaints -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(41, 128, 185, 0.1); color: #2980b9;">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="stat-value">{{ in_progress_complaints }}</h3>
+                    <p class="stat-label">In Progress</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Completed Complaints -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(39, 174, 96, 0.1); color: #27ae60;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="stat-value">{{ completed_complaints }}</h3>
+                    <p class="stat-label">Completed</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rejected Complaints -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c;">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3 class="stat-value">{{ rejected_complaints }}</h3>
+                    <p class="stat-label">Rejected</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Average Resolution Time -->
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-icon" style="background: rgba(149, 165, 166, 0.1); color: #95a5a6;">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3 class="stat-value">-</h3>
+                    <p class="stat-label">Avg. Resolution Time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Complaints by Category -->
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Complaints by Category</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Total</th>
+                                    <th>Pending</th>
+                                    <th>In Progress</th>
+                                    <th>Completed</th>
+                                    <th>Rejected</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for category in complaints_by_category %}
+                                <tr>
+                                    <td>{{ category.category__name }}</td>
+                                    <td>{{ category.total }}</td>
+                                    <td>{{ category.pending|default:0 }}</td>
+                                    <td>{{ category.in_progress|default:0 }}</td>
+                                    <td>{{ category.completed|default:0 }}</td>
+                                    <td>{{ category.rejected|default:0 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Complaints -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">Recent Complaints</h5>
+                    <a href="{% url 'manage_complaints' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for complaint in recent_complaints %}
+                        <a href="{% url 'view_complaint' complaint.id %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ complaint.title|truncatechars:30 }}</h6>
+                                <small class="text-muted">{{ complaint.created_at|timesince }} ago</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="badge {% if complaint.status == 'Pending' %}bg-warning{% elif complaint.status == 'In Progress' %}bg-info{% elif complaint.status == 'Completed' %}bg-success{% else %}bg-danger{% endif %} me-2">
+                                    {{ complaint.status }}
+                                </span>
+                                <small class="text-muted">{{ complaint.category.name }}</small>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="p-3 text-center text-muted">
+                            No recent complaints found
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'admin_footer.html' %}
+                            <h2 class="text-white" ><i class="fa fa-list"></i> <a style="color: #FFF;" href="{% url 'pending_complaint' %}?status=Completed" target="_blank">{{tot3.reference_id__count}}</a>
+                            </h2>
+                          </div>
+                          <i class="card-icon-indicator mdi mdi-basket bg-inverse-icon-warning"></i>
+                        </div>
+                       </div>
+                      </div>
+                    </div>
+		</div>
+</div>
+
+<!-- Chat Button Section -->
+<div class="row" style="margin-top: 30px;">
+    <div class="col-md-12 text-center">
+        <a href="/admin_chat/" class="btn btn-primary btn-lg" style="background-color: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-size: 18px;">
+            <i class="fa fa-comments"></i> Chat with Users
+        </a>
+    </div>
+</div>
+
+{% include 'footer.html'%}

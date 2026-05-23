@@ -1,0 +1,717 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Reports - Fixora{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-primary">
+                        <h4 class="card-title">System Reports & Analytics</h4>
+                        <p class="card-category">Comprehensive overview of system performance and metrics</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <!-- <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Date Range</label>
+                                    <div class="input-daterange input-group" id="date-range">
+                                        <input type="date" class="form-control" name="start_date" id="start-date">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">to</span>
+                                        </div>
+                                        <input type="date" class="form-control" name="end_date" id="end-date">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-primary" type="button" id="apply-filter">
+                                                <i class="fa fa-filter"></i> Apply
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="col-md-6 text-right">
+                                <!-- <div class="btn-group">
+                                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-download"></i> Export
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="#" id="export-pdf">
+                                            <i class="fa fa-file-pdf-o text-danger"></i> PDF
+                                        </a>
+                                        <a class="dropdown-item" href="#" id="export-excel">
+                                            <i class="fa fa-file-excel-o text-success"></i> Excel
+                                        </a>
+                                        <a class="dropdown-item" href="#" id="export-csv">
+                                            <i class="fa fa-file-text-o text-info"></i> CSV
+                                        </a>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <!-- Summary Cards -->
+                        <div class="row">
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-primary shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                    Total Users</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_users }}</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-success shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                    Total Engineers</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_engineers }}</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-tools fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-info shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                    Total Complaints</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_complaints }}</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-left-warning shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                    Pending Complaints</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                    {{ pending_complaints|default:"0" }}
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-clock fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Row -->
+                        <div class="row">
+                            <!-- Complaints by Status -->
+                            <div class="col-xl-8 col-lg-7">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                        <h6 class="m-0 font-weight-bold text-primary">Complaints Overview</h6>
+                                        <!-- <div class="dropdown no-arrow">
+                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                                aria-labelledby="dropdownMenuLink">
+                                                <div class="dropdown-header">View Options:</div>
+                                                <a class="dropdown-item" href="#" id="view-weekly">Weekly</a>
+                                                <a class="dropdown-item" href="#" id="view-monthly">Monthly</a>
+                                                <a class="dropdown-item" href="#" id="view-yearly">Yearly</a>
+                                                <div class="dropdown-divider"></div>
+                                                <a class="dropdown-item" href="#" id="download-chart">Download Chart</a>
+                                            </div>
+                                        </div> -->
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-area">
+                                            <canvas id="complaintsChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Complaints by Status Pie Chart -->
+                            <div class="col-xl-4 col-lg-5">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header py-3">
+                                        <h6 class="m-0 font-weight-bold text-primary">Complaints by Status</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-pie pt-4 pb-2">
+                                            <canvas id="statusPieChart"></canvas>
+                                        </div>
+                                        {% if not complaints_by_status %}
+                                            <p class="text-center text-muted mt-3">No complaint data available</p>
+                                        {% endif %}
+                                        <div class="mt-4 text-center small">
+                                            {% if complaints_by_status %}
+                                                {% for status in complaints_by_status %}
+                                                    <span class="mr-3">
+                                                        <i class="fas fa-circle status-{{ status.status|lower|slugify }}"></i> 
+                                                        {{ status.status }} ({{ status.count }})
+                                                    </span>
+                                                {% endfor %}
+                                            {% else %}
+                                                <p class="text-muted">No status data available</p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DataTables -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">Top Complainants</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                        <thead>
+                                            <tr>
+                                                <th>User</th>
+                                                <th>Total Complaints</th>
+                                                <th>Pending</th>
+                                                <th>In Progress</th>
+                                                <th>Completed</th>
+                                                <th>Last Complaint</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% if top_complainants %}
+                                                {% for user in top_complainants %}
+                                                <tr>
+                                                    <td>
+                                                    <div class="d-flex align-items-center">
+                                                        {% if user.image %}
+                                                            <img src="{{ user.image.url }}" class="rounded-circle mr-2" width="30" height="30" alt="">
+                                                        {% else %}
+                                                            <img src="{% static 'images/default-avatar.png' %}" class="rounded-circle mr-2" width="30" height="30" alt="">
+                                                        {% endif %}
+                                                        <div>
+                                                            <div class="font-weight-bold">{{ user.get_full_name|default:user.username }}</div>
+                                                            <div class="text-muted small">{{ user.email }}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{{ user.total_complaints }}</td>
+                                                <td>
+                                                    {% if user.pending_count %}
+                                                        <span class="badge badge-warning">{{ user.pending_count }}</span>
+                                                    {% else %}
+                                                        0
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if user.in_progress_count %}
+                                                        <span class="badge badge-info">{{ user.in_progress_count }}</span>
+                                                    {% else %}
+                                                        0
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if user.completed_count %}
+                                                        <span class="badge badge-success">{{ user.completed_count }}</span>
+                                                    {% else %}
+                                                        0
+                                                    {% endif %}
+                                                </td>
+                                                <td>{{ user.last_complaint_date|date:"M d, Y"|default:"N/A" }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-muted">No complaint data available</td>
+                                                </tr>
+                                            {% endif %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+<style>
+    /* Status indicators */
+    .status-pending { color: #f6c23e; }
+    .status-in-progress { color: #36b9cc; }
+    .status-completed { color: #1cc88a; }
+    .status-rejected { color: #e74a3b; }
+    .status-new { color: #858796; }
+    
+    .chart-area {
+        position: relative;
+        height: 20rem;
+        width: 100%;
+    }
+    
+    .chart-pie {
+        position: relative;
+        height: 15rem;
+        width: 100%;
+    }
+    
+    @media (min-width: 768px) {
+        .chart-area {
+            height: 25rem;
+        }
+        .chart-pie {
+            height: 20rem;
+        }
+    }
+</style>
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+    
+    /* Status indicator colors */
+    .status-pending {
+        color: #f6c23e;  /* Yellow */
+    }
+    .status-in-progress {
+        color: #36b9cc;  /* Cyan */
+    }
+    .status-resolved {
+        color: #1cc88a;  /* Green */
+    }
+    .status-closed {
+        color: #5a5c69;  /* Gray */
+    }
+    .status-reopened {
+        color: #e74a3b;  /* Red */
+    }
+    .card-header {
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+    }
+    .card-header-primary {
+        background: linear-gradient(60deg, #4e73df, #224abe) !important;
+        color: white;
+    }
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+    .text-primary {
+        color: #4e73df !important;
+    }
+    .text-success {
+        color: #1cc88a !important;
+    }
+    .text-info {
+        color: #36b9cc !important;
+    }
+    .text-warning {
+        color: #f6c23e !important;
+    }
+    .chart-area {
+        position: relative;
+        height: 20rem;
+        width: 100%;
+    }
+    .chart-pie {
+        position: relative;
+        height: 15rem;
+        width: 100%;
+    }
+    @media (min-width: 768px) {
+        .chart-area {
+            height: 20rem;
+        }
+        .chart-pie {
+            height: 15rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Page level plugins -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js"></script>
+
+<!-- Convert Django template variables to JavaScript -->
+<script>
+    // Convert Python lists to JavaScript arrays
+    var monthsData = JSON.parse('{{ months|escapejs|safe }}');
+    var complaintsData = JSON.parse('{{ complaint_counts|escapejs|safe }}');
+    var statusLabels = JSON.parse('{{ status_labels|escapejs|safe }}');
+    var statusData = JSON.parse('{{ status_data|escapejs|safe }}');
+</script>
+
+<!-- Complaints Overview Chart -->
+<script>
+    // Area Chart
+    var ctx = document.getElementById('complaintsChart');
+    if (ctx) {
+        var myLineChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: monthsData,
+                datasets: [{
+                    label: "Complaints",
+                    lineTension: 0.3,
+                    backgroundColor: "rgba(78, 115, 223, 0.05)",
+                    borderColor: "rgba(78, 115, 223, 1)",
+                    pointRadius: 3,
+                    pointBackgroundColor: "rgba(78, 115, 223, 1)",
+                    pointBorderColor: "rgba(78, 115, 223, 1)",
+                    pointHoverRadius: 3,
+                    pointHoverBackgroundColor: "rgba(78, 115, 223, 1)",
+                    pointHoverBorderColor: "rgba(78, 115, 223, 1)",
+                    pointHitRadius: 10,
+                    pointBorderWidth: 2,
+                    data: complaintsData
+                }],
+            },
+            options: {
+                maintainAspectRatio: false,
+                layout: {
+                    padding: {
+                        left: 10,
+                        right: 25,
+                        top: 25,
+                        bottom: 0
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            maxTicksLimit: 7
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            maxTicksLimit: 5,
+                            padding: 10,
+                            // Include a dollar sign in the ticks
+                            callback: function(value, index, values) {
+                                return value;
+                            }
+                        },
+                        grid: {
+                            color: "rgb(234, 236, 244)",
+                            zeroLineColor: "rgb(234, 236, 244)",
+                            drawBorder: false,
+                            borderDash: [2],
+                            zeroLineBorderDash: [2]
+                        }
+                    },
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyColor: "#858796",
+                        titleMarginBottom: 10,
+                        titleColor: '#6e707e',
+                        titleFontSize: 14,
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        intersect: false,
+                        mode: 'index',
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(context) {
+                                var label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + ' complaints';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<!-- Complaints by Status Pie Chart -->
+<script>
+    // Pie Chart
+    var ctx = document.getElementById("statusPieChart");
+    if (ctx && statusLabels && statusData) {
+        var myPieChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: statusLabels,
+                datasets: [{
+                    data: statusData,
+                    backgroundColor: [
+                        '#4e73df', // Blue
+                        '#1cc88a', // Green
+                        '#36b9cc', // Cyan
+                        '#f6c23e', // Yellow
+                        '#e74a3b', // Red
+                        '#6f42c1', // Purple
+                        '#fd7e14', // Orange
+                    ],
+                    hoverBackgroundColor: [
+                        '#2e59d9',
+                        '#17a673',
+                        '#2c9faf',
+                        '#dda20a',
+                        '#be2617',
+                        '#5a3d8a',
+                        '#d9650e',
+                    ],
+                    hoverBorderColor: "rgba(234, 236, 244, 1)",
+                }],
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        padding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                        callbacks: {
+                            label: function(context) {
+                                var label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + ' complaints';
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                cutout: '80%',
+            },
+        });
+    }
+</script>
+
+<script>
+// Set new default font family and font color to mimic Bootstrap's default styling
+Chart.defaults.global.defaultFontFamily = 'Nunito', '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+Chart.defaults.global.defaultFontColor = '#858796';
+
+// Initialize Pie Chart when document is ready
+document.addEventListener('DOMContentLoaded', function() {
+  // Get chart data from data attributes
+  var chartData = JSON.parse(document.getElementById('chartData').textContent);
+  
+  var ctx = document.getElementById("statusPieChart");
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          data: chartData.data,
+          backgroundColor: [
+            '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#5a5c69'
+          ],
+          hoverBackgroundColor: [
+            '#2e59d9', '#17a673', '#2c9faf', '#dda20a', '#be2617', '#4e4e5a'
+          ],
+          hoverBorderColor: 'rgba(234, 236, 244, 1)'
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'right'
+          },
+          tooltip: {
+            backgroundColor: 'rgb(255, 255, 255)',
+            bodyColor: '#858796',
+            borderColor: '#dddfeb',
+            borderWidth: 1,
+            padding: 15,
+            displayColors: false,
+            callbacks: {
+              label: function(context) {
+                var label = context.label || '';
+                var value = context.raw || 0;
+                var total = context.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                var percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                return label + ': ' + value + ' (' + percentage + '%)';
+              }
+            }
+          }
+        },
+        cutout: '80%',
+        animation: {
+          animateScale: true,
+          animateRotate: true
+        },
+        elements: {
+          arc: {
+            borderWidth: 0
+          }
+        }
+      }
+    });
+  }
+});
+
+// Initialize DataTable
+$(document).ready(function() {
+    $('#dataTable').DataTable({
+        "order": [[ 1, "desc" ]],
+        "pageLength": 5,
+        "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]]
+    });
+
+    // Set the current date as default end date
+    const today = new Date().toISOString().split('T')[0];
+    $('#end-date').val(today);
+    
+    // Set start date as 30 days before end date
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 30);
+    $('#start-date').val(startDate.toISOString().split('T')[0]);
+
+    // Handle export buttons
+    $('#export-pdf').on('click', function(e) {
+        e.preventDefault();
+        alert('Exporting to PDF...');
+        // Add actual export logic here
+    });
+
+    $('#export-excel').on('click', function(e) {
+        e.preventDefault();
+        alert('Exporting to Excel...');
+        // Add actual export logic here
+    });
+
+    $('#export-csv').on('click', function(e) {
+        e.preventDefault();
+        alert('Exporting to CSV...');
+        // Add actual export logic here
+    });
+
+    // Handle view options
+    $('.dropdown-item').on('click', function(e) {
+        e.preventDefault();
+        const viewType = $(this).attr('id');
+        
+        switch(viewType) {
+            case 'view-weekly':
+                alert('Switching to weekly view...');
+                // Update chart for weekly view
+                break;
+            case 'view-monthly':
+                alert('Switching to monthly view...');
+                // Update chart for monthly view
+                break;
+            case 'view-yearly':
+                alert('Switching to yearly view...');
+                // Update chart for yearly view
+                break;
+            case 'download-chart':
+                alert('Downloading chart...');
+                // Add chart download logic
+                break;
+        }
+    });
+
+    // Apply date filter
+    $('#apply-filter').on('click', function() {
+        const startDate = $('#start-date').val();
+        const endDate = $('#end-date').val();
+        
+        if (!startDate || !endDate) {
+            alert('Please select both start and end dates');
+            return;
+        }
+        
+        if (new Date(startDate) > new Date(endDate)) {
+            alert('Start date cannot be after end date');
+            return;
+        }
+        
+        // Here you would typically make an AJAX call to update the data
+        // For now, we'll just show an alert
+        alert(`Filtering from ${startDate} to ${endDate}`);
+        
+        // Update the charts with filtered data
+        // updateCharts(startDate, endDate);
+    });
+});
+
+// Function to update charts with filtered data
+function updateCharts(startDate, endDate) {
+    // Make an AJAX call to get filtered data
+    // Update the charts with the new data
+    console.log(`Updating charts with data from ${startDate} to ${endDate}`);
+    // Implementation would go here
+}
+</script>
+{% endblock %}
+
+

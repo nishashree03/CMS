@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Fixora</title>
+  <link href="{% static 'images/favicon.ico'%}" rel="icon" type="image/x-icon" media="all">
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{% static 'css/auth-styles.css' %}" rel="stylesheet">
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</head>
+<body style="background:url('{% static 'images/4.jpg' %}') no-repeat center center fixed; background-size: cover;">
+  <button onclick="window.location.href='/home/'" class="btn btn-primary" style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+    <img src="{% static 'images/favicon.ico' %}" alt="Home" style="width: 20px; margin-right: 5px;">
+    Back to Home
+  </button>
+  
+  <div class="wrapper fadeInDown">
+    <div id="formContent">
+      <div class="fadeIn first form-title">
+        <h3>Get Started</h3>
+        <p>Welcome Back</p>
+        <p>Sign In to your account to continue</p>
+      </div>
+      
+      {% if messages %}
+        {% for i in messages %}
+          <div class="alert alert-danger">{{i}}</div>
+        {% endfor %}
+      {% endif %}
+      
+      <form method="POST" action="/public_login/" > {% csrf_token %}
+        <div class="account-type-selector">
+          <label>
+            <input type="radio" name="user_type" value="User" checked>
+            <span>User</span>
+          </label>
+          <label>
+            <input type="radio" name="user_type" value="Admin">
+            <span>Admin</span>
+          </label>
+          <label>
+            <input type="radio" name="user_type" value="Engineer">
+            <span>Engineer</span>
+          </label>
+        </div>
+        
+        <input type="text" id="username" class="fadeIn second" name="uname" placeholder="Email or Username">
+        <input type="password" id="password" class="fadeIn third" name="psw" placeholder="Password">
+        
+        <div style="text-align: right; width: 85%; margin: 0 auto;">
+          <a href="/forgot_password/" class="underlineHover">Forgot password?</a>
+        </div>
+        
+        <input type="submit" class="fadeIn fourth" value="Sign In">
+      </form>
+      
+      <div id="formFooter">
+        <a class="underlineHover" href="/public_register">Don't have an account? Sign Up</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

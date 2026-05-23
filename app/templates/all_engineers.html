@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Engineers - Fixora{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">All Engineers</h4>
+                        <p class="card-category">Manage system engineers and their permissions</p>
+                    </div>
+                    <div class="card-body">
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="text-primary">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Employee ID</th>
+                                        <th>Profile</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Specialization</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for engineer in engineers %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ engineer.employee_id }}</td>
+                                        <td>
+                                            {% if engineer.image %}
+                                            <img src="{{ engineer.image.url }}" alt="Profile" class="rounded-circle"
+                                                width="40" height="40">
+                                            {% else %}
+                                            <img src="{% static 'images/default-avatar.png' %}" alt="Profile"
+                                                class="rounded-circle" width="40" height="40">
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ engineer.first_name }} {{ engineer.last_name }}</td>
+                                        <td>{{ engineer.email }}</td>
+                                        <td>{{ engineer.phone_number|default:'-' }}</td>
+                                        <td>{{ engineer.specialization|default:'-' }}</td>
+                                        <td>
+                                            <span
+                                                class="badge {% if engineer.status == 'Verified' %}badge-success{% else %}badge-warning{% endif %}">
+                                                {{ engineer.status|default:'Pending' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                {% if engineer.status != 'Verified' %}
+                                                <a href="{% url 'verify_engineer' user_id=engineer.id %}"
+                                                    class="btn btn-sm btn-success" title="Verify Engineer"
+                                                    data-toggle="tooltip">
+                                                    <i class="fa fa-check"></i>
+                                                </a>
+                                                {% endif %}
+                                                <a href="{% url 'view_engineer' user_id=engineer.id %}"
+                                                    class="btn btn-sm btn-info" title="View Details"
+                                                    data-toggle="tooltip">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                                <a href="{% url 'update_engineer' user_id=engineer.id %}"
+                                                    class="btn btn-sm btn-warning" title="Edit Engineer"
+                                                    data-toggle="tooltip">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <button type="button" class="btn btn-sm btn-danger"
+                                                    title="Delete Engineer" data-toggle="modal"
+                                                    data-target="#deleteEngineerModal{{ engineer.id }}">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+
+                                            <!-- Delete Confirmation Modal -->
+                                            <div class="modal fade" id="deleteEngineerModal{{ engineer.id }}"
+                                                tabindex="-1" role="dialog"
+                                                aria-labelledby="deleteEngineerModalLabel{{ engineer.id }}"
+                                                aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title"
+                                                                id="deleteEngineerModalLabel{{ engineer.id }}">Confirm
+                                                                Deletion</h5>
+                                                            <button type="button" class="close" data-dismiss="modal"
+                                                                aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            Are you sure you want to delete the engineer <strong>{{
+                                                                engineer.username }}</strong>? This action cannot be
+                                                            undone.
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary"
+                                                                data-dismiss="modal">Cancel</button>
+                                                            <form method="post"
+                                                                action="{% url 'delete_engineer' user_id=engineer.id %}"
+                                                                style="display: inline;">
+                                                                {% csrf_token %}
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">Delete</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="8" class="text-center">No engineers found</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .table th {
+        font-weight: 600;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        border-radius: 0.2rem;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize tooltips
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+{% endblock %}

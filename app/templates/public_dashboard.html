@@ -1,0 +1,519 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - {{ user.user_type|title }}{% endblock %}
+
+{% block extra_css %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  /* Base Styles */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+    color: #2c3e50;
+    line-height: 1.6;
+  }
+  
+  .container-fluid {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Welcome Section */
+  .welcome-section {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  .welcome-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+  }
+  
+  .welcome-subtitle {
+    color: #7f8c8d;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .user-badge {
+    display: inline-block;
+    background: #56baed;
+    color: white;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    box-shadow: 0 4px 15px rgba(86, 186, 237, 0.3);
+  }
+  
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  }
+  
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0.5rem 0;
+    line-height: 1.2;
+  }
+  
+  .stat-label {
+    color: #7f8c8d;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  
+  /* Quick Actions */
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #f0f0f0;
+  }
+  
+  .action-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  }
+  
+  .action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+  }
+  
+  .action-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+  }
+  
+  .action-desc {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+  
+  .btn-action {
+    background: #56baed;
+    color: white;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+  }
+  
+  .btn-action:hover {
+    background: #39ace7;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(86, 186, 237, 0.3);
+  }
+  
+  .btn-outline-action {
+    background: transparent;
+    color: #56baed;
+    border: 1px solid #56baed;
+    padding: 0.65rem 1.5rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+  }
+  
+  .btn-outline-action:hover {
+    background: rgba(86, 186, 237, 0.1);
+    color: #56baed;
+    transform: translateY(-2px);
+  }
+  
+  /* Color Utilities */
+  .bg-primary-light { background: rgba(86, 186, 237, 0.1); color: #56baed; }
+  .bg-success-light { background: rgba(46, 213, 115, 0.1); color: #2ed573; }
+  .bg-warning-light { background: rgba(255, 165, 2, 0.1); color: #ffa502; }
+  .bg-danger-light { background: rgba(255, 71, 87, 0.1); color: #ff4757; }
+  .bg-info-light { background: rgba(30, 144, 255, 0.1); color: #1e90ff; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- DEBUG: Template rendering started -->
+<!-- <div class="alert alert-info" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
+    Template loaded successfully!
+</div> -->
+<!-- User object: {{ user|default:'No user object' }} -->
+<!-- User type: {{ user.user_type|default:'No user_type' }} -->
+<!-- Total complaints: {{ total_complaints|default:'Not set' }} -->
+<!-- Pending complaints: {{ pending_complaints|default:'Not set' }} -->
+
+<div class="container-fluid" style="height: calc(100vh - 70px); overflow-y: auto;">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h1 class="welcome-title">Welcome back, {{ user.first_name|title }}!</h1>
+        <p class="welcome-subtitle">Here's what's happening with your complaints</p>
+        <span class="user-badge">
+            <i class="fas fa-user-shield me-2"></i>
+            {{ user.user_type|title }} Dashboard
+        </span>
+    </div>
+
+    {% if user.user_type == 'User' %}
+    <!-- DEBUG: user_type={{ user.user_type }}, total_complaints={{ total_complaints|default:'None' }}, pending_complaints={{ pending_complaints|default:'None' }} -->
+    <style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .stat-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid #eee;
+    }
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    </style>
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon" style="background: rgba(86, 186, 237, 0.1); color: #56baed;">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <p class="stat-value">{{ total_complaints }}</p>
+            <p class="stat-label">Total Complaints</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="stat-icon" style="background: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <p class="stat-value">{{ pending_complaints }}</p>
+            <p class="stat-label">Pending</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon" style="background: rgba(0, 200, 83, 0.1); color: #00c853;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <p class="stat-value">{{ completed_complaints }}</p>
+            <p class="stat-label">Completed</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="stat-icon" style="background: rgba(41, 121, 255, 0.1); color: #2979ff;">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+            <p class="stat-value">{{ in_progress_complaints }}</p>
+            <p class="stat-label">In Progress</p>
+        </div>
+    </div>
+    {% elif user.user_type == 'Engineer' %}
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon" style="background: rgba(86, 186, 237, 0.1); color: #56baed;">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <p class="stat-value">{{ total_tasks }}</p>
+            <p class="stat-label">Total Tasks</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="stat-icon" style="background: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <p class="stat-value">{{ pending_tasks }}</p>
+            <p class="stat-label">Pending</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon" style="background: rgba(41, 121, 255, 0.1); color: #2979ff;">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+            <p class="stat-value">{{ in_progress_tasks }}</p>
+            <p class="stat-label">In Progress</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="stat-icon" style="background: rgba(0, 200, 83, 0.1); color: #00c853;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <p class="stat-value">{{ completed_tasks }}</p>
+            <p class="stat-label">Completed</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-icon" style="background: rgba(156, 39, 176, 0.1); color: #9c27b0;">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <p class="stat-value">{{ completion_rate }}%</p>
+            <p class="stat-label">Completion Rate</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="stat-icon" style="background: rgba(244, 67, 54, 0.1); color: #f44336;">
+                <i class="fas fa-clock"></i>
+            </div>
+            <p class="stat-value">{{ tasks_due_soon }}</p>
+            <p class="stat-label">Due Soon</p>
+        </div>
+        </div>
+    </div>
+    {% elif user.user_type == 'Admin' %}
+    <!-- Admin Dashboard Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon" style="background: rgba(86, 186, 237, 0.1); color: #56baed;">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <p class="stat-value">{{ total_complaints|default:'0' }}</p>
+            <p class="stat-label">Total Complaints</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="stat-icon" style="background: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <p class="stat-value">{{ pending_complaints|default:'0' }}</p>
+            <p class="stat-label">Pending</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon" style="background: rgba(41, 121, 255, 0.1); color: #2979ff;">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+            <p class="stat-value">{{ in_progress_complaints|default:'0' }}</p>
+            <p class="stat-label">In Progress</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="stat-icon" style="background: rgba(0, 200, 83, 0.1); color: #00c853;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <p class="stat-value">{{ completed_complaints|default:'0' }}</p>
+            <p class="stat-label">Completed</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-icon" style="background: rgba(156, 39, 176, 0.1); color: #9c27b0;">
+                <i class="fas fa-users"></i>
+            </div>
+            <p class="stat-value">{{ total_users|default:'0' }}</p>
+            <p class="stat-label">Total Users</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="stat-icon" style="background: rgba(255, 87, 34, 0.1); color: #ff5722;">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <p class="stat-value">{{ total_engineers|default:'0' }}</p>
+            <p class="stat-label">Engineers</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2 class="section-title">
+            <i class="fas fa-bolt text-warning me-2"></i>
+            Quick Actions
+        </h2>
+        
+        {% if user.user_type == 'User' %}
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3 class="action-title">Submit New Complaint</h3>
+                    <p class="action-desc">Report a new issue or request assistance with our services. We're here to help you resolve any problems you're facing.</p>
+                    <a href="{% url 'send_query' %}" class="btn-action">
+                        Get Started <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="action-title">My Complaints</h3>
+                    <p class="action-desc">Track and manage all your submitted complaints in one place. Stay updated on the status of your requests.</p>
+                    <a href="{% url 'manage_query' %}" class="btn-outline-action">
+                        View All <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% elif user.user_type == 'Admin' %}
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="action-title">Manage Complaints</h3>
+                    <p class="action-desc">View and manage all complaints. Assign to engineers, update status, and track resolution progress.</p>
+                    <a href="{% url 'manage_complaints' %}" class="btn-action">
+                        Manage Now <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="action-title">User Management</h3>
+                    <p class="action-desc">View and manage all users, their roles, and access levels in the system.</p>
+                    <a href="{% url 'all_users' %}" class="btn-outline-action">
+                        Manage Users <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3 class="action-title">Engineer Management</h3>
+                    <p class="action-desc">Manage engineer assignments, skills, and workload distribution.</p>
+                    <a href="{% url 'all_engineers' %}" class="btn-outline-action">
+                        Manage Engineers <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="action-card">
+                    <div class="action-icon bg-primary-light">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="action-title">Reports & Analytics</h3>
+                                <p class="action-desc">View detailed reports and analytics on complaint resolution and team performance.</p>
+                                <a href="{% url 'reports' %}" class="btn-outline-action">
+                                    View Reports <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    {% if user.user_type == 'Engineer' %}
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6">
+                            <div class="action-card">
+                                <div class="action-icon bg-primary-light">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3 class="action-title">My Tasks</h3>
+                                <p class="action-desc">View and manage all complaints assigned to you. Update status and add notes.</p>
+                                <a href="{% url 'assigned_tasks' %}" class="btn-action">
+                                    View Tasks <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="action-card">
+                                <div class="action-icon bg-primary-light">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3 class="action-title">Update Availability</h3>
+                                <p class="action-desc">Set your working hours and update your availability status.</p>
+                                <a href="{% url 'update_availability' %}" class="btn-outline-action">
+                                    Update Now <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+
+    // Add animation to stats cards on page load
+    $('.card').each(function(i) {
+        $(this).delay(100 * i).queue(function() {
+            $(this).addClass('animated fadeInUp');
+        });
+    });
+});
+</script>
+{% endblock %}

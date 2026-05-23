@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Fixora</title>
+  <link href="{% static 'images/favicon.ico'%}" rel="icon" type="image/x-icon" media="all">
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{% static 'css/auth-styles.css' %}" rel="stylesheet">
+  <style>
+    body {
+      padding: 20px 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      line-height: 0;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #formContent {
+      padding: 20px 30px;
+      margin: 20px auto;
+    }
+
+    .form-control {
+      width: 100%;
+      margin-bottom: 0;
+      padding: 10px 15px;
+    }
+
+    .account-type-selector {
+      text-align: center;
+      margin: 10px 0 15px;
+    }
+
+    .account-type-selector label {
+      display: inline-block;
+      margin: 0 8px;
+      cursor: pointer;
+      padding: 5px 0;
+    }
+
+    .account-type-selector input[type="radio"] {
+      margin-right: 5px;
+    }
+
+    .form-row {
+      margin-bottom: 15px;
+    }
+
+    .terms-checkbox {
+      margin: 15px 0 25px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      #formContent {
+        padding: 15px 20px;
+        margin: 15px;
+      }
+
+      .account-type-selector label {
+        display: block;
+        margin: 5px 0;
+      }
+    }
+  </style>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Clear success/error messages when user starts typing
+      $('input, textarea').on('input', function () {
+        $('.alert').fadeOut('fast');
+      });
+
+      // Clear error messages when user clicks on any field
+      $('input, textarea').on('focus', function () {
+        $('.alert').fadeOut('fast');
+      });
+
+      // Clear error messages when user changes radio button
+      $('input[type="radio"]').on('change', function () {
+        $('.alert').fadeOut('fast');
+        toggleEmployeeIdField();
+      });
+
+      // Clear error messages when user checks the terms checkbox
+      $('input[type="checkbox"]').on('change', function () {
+        $('.alert').fadeOut('fast');
+      });
+
+      // Initial check on page load
+      toggleEmployeeIdField();
+
+      function toggleEmployeeIdField() {
+        var userType = $('input[name="user_type"]:checked').val();
+        if (userType === 'User' || userType === 'Engineer') {
+          $('#employee_id_field').show();
+        } else {
+          $('#employee_id_field').hide();
+        }
+      }
+    });
+  </script>
+</head>
+
+<body style="background:url('{% static 'images/4.jpg' %}') no-repeat center center fixed; background-size: cover;">
+  <button onclick="window.location.href='/home/'" class="btn btn-primary"
+    style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+    <img src="{% static 'images/favicon.ico' %}" alt="Home" style="width: 20px; margin-right: 5px;">
+    Back to Home
+  </button>
+
+  <div class="wrapper fadeInDown">
+    <div id="formContent">
+      <div class="fadeIn first form-title">
+        <h3>Create Account</h3>
+        <p>Fill in the information below to get started</p>
+      </div>
+
+      {% if messages %}
+      {% for message in messages %}
+      <div
+        class="alert {% if message.tags %}{{ message.tags }}{% else %}alert-info{% endif %} alert-dismissible fade show"
+        role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <form class="form" method="POST" action=""> {% csrf_token %}
+        <div class="account-type-selector mb-4">
+          <label class="mr-3">
+            <input type="radio" name="user_type" value="User" checked>
+            <span>User</span>
+          </label>
+          <label class="mr-3">
+            <input type="radio" name="user_type" value="Admin">
+            <span>Admin</span>
+          </label>
+          <label>
+            <input type="radio" name="user_type" value="Engineer">
+            <span>Engineer</span>
+          </label>
+        </div>
+
+        <div class="container-fluid">
+          <div class="row mb-3">
+            <div class="col-md-6 pr-md-2">
+              <input type="text" class="form-control fadeIn second" name="first_name" placeholder="First Name" required>
+            </div>
+            <div class="col-md-6 pl-md-2">
+              <input type="text" class="form-control fadeIn second" name="last_name" placeholder="Last Name" required>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6 pr-md-2">
+              <input type="email" id="email" class="form-control fadeIn second" name="email" placeholder="Email"
+                required>
+            </div>
+            <div class="col-md-6 pl-md-2">
+              <input type="text" id="phone" class="form-control fadeIn third" name="phone" placeholder="Phone Number"
+                pattern="^\d{10}$" maxlength="10" title="Phone number must be exactly 10 digits" required>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6 pr-md-2">
+              <input type="password" id="password" class="form-control fadeIn third" name="password"
+                placeholder="Password" required>
+            </div>
+            <div class="col-md-6 pl-md-2">
+              <input type="password" id="confirm_password" class="form-control fadeIn third" name="confirm_password"
+                placeholder="Confirm Password" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <input type="text" id="username" class="form-control fadeIn second mb-3" name="username"
+                placeholder="Username" required>
+            </div>
+            <div class="col-12" id="employee_id_field" style="display: none;">
+              <input type="text" class="form-control fadeIn second mb-3" name="employee_id" placeholder="Employee ID">
+            </div>
+          </div>
+        </div>
+
+        <div class="terms-checkbox">
+          <label>
+            <input type="checkbox" name="agree_terms" required> I Agree to the Terms and Conditions
+          </label>
+        </div>
+
+        <textarea name="addr" placeholder="Address" style="display: none;"></textarea>
+        <input type="hidden" name="country" value="">
+        <input type="hidden" name="state" value="">
+        <input type="hidden" name="city" value="">
+
+        <input type="submit" class="fadeIn fourth btn btn-primary" value="Create Account">
+      </form>
+
+      <div id="formFooter">
+        <a class="underlineHover" href="/public_login/">Already have an account? Sign In</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

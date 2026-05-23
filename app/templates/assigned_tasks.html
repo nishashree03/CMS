@@ -1,0 +1,589 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Assigned Tasks - Fixora{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-primary">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h4 class="card-title">Assigned Tasks</h4>
+                                <p class="card-category">Manage your assigned service requests</p>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-info dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-filter"></i> Filter
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item {% if not status_filter %}active{% endif %}"
+                                            href="{% url 'assigned_tasks' %}">All Tasks</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item {% if status_filter == 'Pending' %}active{% endif %}"
+                                            href="?status=Pending">Pending</a>
+                                        <a class="dropdown-item {% if status_filter == 'In Progress' %}active{% endif %}"
+                                            href="?status=In+Progress">In Progress</a>
+                                        <a class="dropdown-item {% if status_filter == 'Completed' %}active{% endif %}"
+                                            href="?status=Completed">Completed</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="text-primary">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Assigned Date</th>
+                                        <th>Status</th>
+                                        <th>Priority</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for task in tasks %}
+                                    <tr>
+                                        <td>#{{ task.reference_id }}</td>
+                                        <td>
+                                            {% if task.public_id.image %}
+                                            <img src="{{ task.public_id.image.url }}" alt="" class="rounded-circle mr-2"
+                                                width="30" height="30">
+                                            {% else %}
+                                            <img src="{% static 'images/default-avatar.png' %}" alt=""
+                                                class="rounded-circle mr-2" width="30" height="30">
+                                            {% endif %}
+                                            {% if task.public_id.first_name or task.public_id.last_name %}
+                                            {{ task.public_id.first_name }} {{ task.public_id.last_name }}
+                                            {% else %}
+                                            {{ task.public_id.username }}
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ task.date|date:"M d, Y" }}</td>
+                                        <td>
+                                            <span class="badge 
+                                                {% if task.status == 'Completed' %}badge-success
+                                                {% elif task.status == 'In Progress' %}badge-info
+                                                {% else %}badge-warning{% endif %}">
+                                                {{ task.status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge 
+                                                {% if task.priority == 'High' %}badge-danger
+                                                {% elif task.priority == 'Medium' %}badge-warning
+                                                {% else %}badge-primary{% endif %}">
+                                                {{ task.priority|default:'Normal' }}
+                                            </span>
+                                        </td>
+                                        <td class="td-actions">
+                                            {% if task.reference_id %}
+                                            <button type="button" class="btn btn-info btn-link btn-sm view-details-btn"
+                                                data-toggle="modal" data-target="#viewDetailsModal"
+                                                data-task-id="{{ task.reference_id }}" title="View Details">
+                                                <i class="fa fa-eye"></i>
+                                            </button>
+                                            {% else %}
+                                            <button class="btn btn-info btn-link btn-sm" disabled
+                                                title="View Details (ID missing)">
+                                                <i class="fa fa-eye"></i>
+                                            </button>
+                                            {% endif %}
+                                            <button type="button"
+                                                class="btn btn-warning btn-link btn-sm update-status-btn"
+                                                data-toggle="modal" data-target="#statusModal"
+                                                data-task-id="{{ task.reference_id }}"
+                                                data-current-status="{{ task.status }}"
+                                                data-comments="{{ task.comment|default:'' }}" title="Update Status">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <a href="tel:{{ task.public_id.phone_number }}"
+                                                class="btn btn-success btn-link btn-sm" title="Call Customer">
+                                                <i class="fa fa-phone"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">No tasks found</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if tasks.has_other_pages %}
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center">
+                                {% if tasks.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="?page={{ tasks.previous_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}"
+                                        aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                        <span class="sr-only">Previous</span>
+                                    </a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">&laquo;</span>
+                                </li>
+                                {% endif %}
+
+                                {% for i in tasks.paginator.page_range %}
+                                {% if tasks.number == i %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ i }} <span class="sr-only">(current)</span></span>
+                                </li>
+                                {% else %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="?page={{ i }}{% if status_filter %}&status={{ status_filter }}{% endif %}">{{
+                                        i }}</a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+
+                                {% if tasks.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="?page={{ tasks.next_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}"
+                                        aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                        <span class="sr-only">Next</span>
+                                    </a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">&raquo;</span>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewDetailsModal" tabindex="-1" role="dialog" aria-labelledby="viewDetailsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewDetailsModalLabel">Complaint Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="complaintDetailsContent">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1" role="dialog" aria-labelledby="statusModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="statusModalLabel">Update Task Status</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="statusForm" method="post" action="">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control" name="status" id="statusSelect" required>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Comments</label>
+                        <textarea class="form-control" name="comments" id="statusComments" rows="3"
+                            placeholder="Add any comments about the status update"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewDetailsModal" tabindex="-1" role="dialog" aria-labelledby="viewDetailsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewDetailsModalLabel">Complaint Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="complaintDetailsContent">
+                <!-- Details will be loaded here via AJAX -->
+                Loading...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .complaint-card {
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .complaint-header {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        border-radius: 8px 8px 0 0;
+        transition: background-color 0.3s;
+    }
+
+    .complaint-header:hover {
+        background-color: #e9ecef;
+    }
+
+    .complaint-body {
+        padding: 15px;
+    }
+
+    .status-pending {
+        color: #e74a3b;
+        font-weight: bold;
+    }
+
+    .status-in-progress {
+        color: #f6c23e;
+        font-weight: bold;
+    }
+
+    .status-completed {
+        color: #1cc88a;
+        font-weight: bold;
+    }
+
+    .action-buttons {
+        margin-top: 10px;
+    }
+
+    .card-header {
+        background: #fff;
+    }
+
+    .card-header-primary {
+        background: linear-gradient(60deg, #ab47bc, #8e24aa) !important;
+        color: #fff;
+    }
+
+    .table th {
+        font-weight: 500;
+        border-top: none;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-link {
+        color: #9c27b0;
+    }
+
+    .btn-link:hover {
+        color: #7b1fa2;
+        text-decoration: none;
+    }
+
+    .dropdown-menu {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 4px;
+    }
+
+    .dropdown-item.active,
+    .dropdown-item:active {
+        background-color: #f3e5f5;
+        color: #9c27b0;
+    }
+
+    .pagination .page-link {
+        color: #9c27b0;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #9c27b0;
+        border-color: #9c27b0;
+    }
+
+    .modal-header {
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Handle view details modal
+        $('.view-details-btn').on('click', function () {
+            const taskId = $(this).data('task-id');
+            const modalBody = $('#complaintDetailsContent');
+
+            // Show loading spinner
+            modalBody.html(`
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            `);
+
+            // Make AJAX call to fetch complaint details
+            fetch(`/engineer/view_complaint_details/${taskId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Fetch Success Response:', data);
+                    if (data.status === 'success') {
+                        const complaint = data.complaint;
+                        modalBody.html(`
+                            <div class="card complaint-card">
+                                <div class="complaint-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">
+                                            #${complaint.complaint_id} - ${complaint.subject || 'N/A'}
+                                            <span class="badge badge-${complaint.status_class}">
+                                                ${complaint.status}
+                                            </span>
+                                        </h5>
+                                        <small class="text-muted">${complaint.complaint_date}</small>
+                                    </div>
+                                </div>
+                                <div class="complaint-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <button class="btn btn-sm btn-outline-primary" type="button" data-toggle="collapse" data-target="#complaintDetailsModalBody" aria-expanded="false" aria-controls="complaintDetailsModalBody">
+                                            <i class="fas fa-chevron-down mr-1"></i> View Details
+                                        </button>
+                                    </div>
+                                    <div id="complaintDetailsModalBody" class="collapse">
+                                        <p class="mb-2"><strong>From:</strong> ${complaint.customer_name}</p>
+                                        <p class="mb-2"><strong>Email:</strong> ${complaint.customer_email}</p>
+                                        <p class="mb-2"><strong>Phone:</strong> ${complaint.customer_phone}</p>
+                                        <p class="mb-2"><strong>Description:</strong> ${complaint.complaint_description || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Priority:</strong> <span class="badge badge-${complaint.priority_class}">${complaint.priority}</span></p>
+                                        <p class="mb-2"><strong>Department:</strong> ${complaint.department_name || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Category:</strong> ${complaint.category_name || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Area:</strong> ${complaint.area || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Address:</strong> ${complaint.address || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Assigned To:</strong> ${complaint.assigned_to || 'N/A'}</p>
+                                        <p class="mb-2"><strong>Assigned Date:</strong> ${complaint.assigned_date}</p>
+                                        <p class="mb-2"><strong>Comments:</strong> ${complaint.comments || 'N/A'}</p>
+                                        ${complaint.document ? `<p class="mb-2"><strong>Attachment:</strong> <a href="${complaint.document}" target="_blank">View Document</a></p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        modalBody.html(`<p class="text-danger">Error: ${data.message || 'Could not load complaint details.'}</p>`);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch Error:', error);
+                    modalBody.html(`<p class="text-danger">Error loading details. Please try again.</p>`);
+                });
+
+            // Clear modal content when hidden
+            $('#viewDetailsModal').on('hidden.bs.modal', function () {
+                $('#complaintDetailsContent').html(`
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            `);
+            });
+            // Handle status update modal
+            $('.update-status-btn').on('click', function () {
+                const taskId = $(this).data('task-id');
+                console.log('Debug - Button clicked, taskId:', taskId);
+
+                if (!taskId) {
+                    console.error('Error: taskId is missing or invalid');
+                    alert('Error: Could not identify the task. Please try again.');
+                    return;
+                }
+
+                const currentStatus = $(this).data('current-status');
+                const comments = $(this).data('comments');
+
+                // Set the form action URL with the task ID
+                const formActionUrl = `/engineer/update_status/${taskId}/`;
+                console.log('Setting form action to:', formActionUrl);
+
+                $('#statusForm').attr('action', formActionUrl);
+
+                // Set the current status and comments
+                $('#statusSelect').val(currentStatus);
+                $('#statusComments').val(comments || '');
+
+                // Ensure the form is using the correct method and has CSRF token
+                $('#statusForm').attr('method', 'post');
+                if (!$('#statusForm input[name=csrfmiddlewaretoken]').length) {
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'csrfmiddlewaretoken',
+                        value: '{{ csrf_token }}'
+                    }).appendTo('#statusForm');
+                }
+            });
+
+            // Handle view details modal
+            $('.view-details-btn').on('click', function () {
+                const taskId = $(this).data('task-id');
+                const modalBody = $('#complaintDetailsContent');
+                modalBody.html('<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div></div>');
+
+                $.ajax({
+                    url: `/engineer/view_complaint_details/${taskId}/`,
+                    type: 'GET',
+                    success: function (response) {
+                        console.log('AJAX Success Response:', response);
+                        if (response.status === 'success') {
+                            const complaint = response.complaint;
+                            let detailsHtml = `
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Reference ID:</strong> #${complaint.complaint_id}</p>
+                                    <p><strong>Subject:</strong> ${complaint.subject || 'N/A'}</p>
+                                    <p><strong>Department:</strong> ${complaint.department_name || 'N/A'}</p>
+                                    <p><strong>Category:</strong> ${complaint.service_name || 'N/A'}</p>
+                                    <p><strong>Area:</strong> ${complaint.area || 'N/A'}</p>
+                                    <p><strong>Address:</strong> ${complaint.address || 'N/A'}</p>
+                                    <p><strong>Message:</strong> ${complaint.complaint_description || 'N/A'}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Customer:</strong> ${complaint.customer_name}</p>
+                                    <p><strong>Email:</strong> ${complaint.customer_email}</p>
+                                    <p><strong>Phone:</strong> ${complaint.customer_phone}</p>
+                                    <p><strong>Complaint Date:</strong> ${complaint.complaint_date}</p>
+                                    <p><strong>Assigned Date:</strong> ${complaint.assigned_date}</p>
+                                    <p><strong>Status:</strong> <span class="badge badge-${complaint.status_class}">${complaint.status}</span></p>
+                                    <p><strong>Priority:</strong> <span class="badge badge-${complaint.priority_class}">${complaint.priority}</span></p>
+                                    <p><strong>Assigned To:</strong> ${complaint.assigned_to || 'N/A'}</p>
+                                    <p><strong>Comments:</strong> ${complaint.comments || 'N/A'}</p>
+                                </div>
+                            </div>
+                        `;
+
+                            // Add comments if available
+                            if (complaint.comments && complaint.comments !== 'No comments yet.') {
+                                detailsHtml += `
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <strong>Comments</strong>
+                                            </div>
+                                            <div class="card-body">
+                                                <p class="mb-0">${complaint.comments}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            }
+
+                            // Add document link if available
+                            if (complaint.document) {
+                                detailsHtml += `
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <p class="mb-1"><strong>Attached Document:</strong></p>
+                                        <a href="${complaint.document}" class="btn btn-outline-primary btn-sm" target="_blank">
+                                            <i class="fa fa-download mr-1"></i> Download Document
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                            }
+
+                            modalBody.html(detailsHtml);
+                        } else {
+                            modalBody.html(`
+                            <div class="alert alert-danger">
+                                <i class="fa fa-exclamation-triangle mr-2"></i>
+                                ${response.message || 'Failed to load complaint details.'}
+                            </div>
+                        `);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('AJAX Error Status:', status);
+                        console.error('AJAX Error XHR:', xhr);
+                        console.error('AJAX Error Text:', xhr.responseText);
+                        modalBody.html('<p class="text-danger">Error loading details. Please try again.</p>');
+                    }
+                });
+            });
+
+            // Handle form submission (no AJAX)
+            // The form will submit normally to the Django view
+            // The Django view will handle redirection and messages
+        });
+    });
+</script>
+{% endblock %}

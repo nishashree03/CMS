@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fixora - Complaint Management System</title>
+  <link href="{% static 'images/favicon.ico'%}" rel="icon" type="image/x-icon" media="all">
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url('{% static "images/4.jpg" %}') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+    p {
+      font-size: 1.2rem;
+      margin: 0 auto 30px;
+      max-width: 600px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      line-height: 1.6;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .btn {
+      margin: 10px;
+      padding: 12px 35px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .btn-primary {
+      background-color: #56baed;
+      border-color: #56baed;
+    }
+    .btn-primary:hover {
+      background-color: #39ace7;
+      border-color: #39ace7;
+      transform: scale(1.05);
+    }
+    .btn-outline-light {
+      border-width: 2px;
+    }
+    .btn-outline-light:hover {
+      transform: scale(1.05);
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      font-weight: 700;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      line-height: 1.6;
+    }
+    .buttons-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+      .container {
+        margin: 0 20px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Fixora</h1>
+    <p>A comprehensive complaint management system designed to streamline your service requests and provide efficient solutions.</p>
+    <div class="buttons-container">
+      <a href="{% url 'public_register_with_slash' %}" class="btn btn-primary">Sign Up</a>
+      <a href="/public_login/" class="btn btn-outline-light">Sign In</a>
+    </div>
+  </div>
+</body>
+</html>

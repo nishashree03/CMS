@@ -1,0 +1,152 @@
+<div class="ai-helpdesk-container">
+    <div class="ai-helpdesk-header">
+        AI Helpdesk
+        <button class="ai-helpdesk-toggle" onclick="toggleHelpdesk()">+</button>
+    </div>
+    <div class="ai-helpdesk-body" style="display: none;">
+        <div class="ai-helpdesk-chat-window">
+            <div class="chat-message bot-message">
+                <p>Hello! How can I help you today?</p>
+            </div>
+        </div>
+        <div class="ai-helpdesk-input">
+            <input type="text" id="user-query" placeholder="Ask a question...">
+            <button onclick="sendQuery()">Send</button>
+        </div>
+        <div class="ai-helpdesk-qa">
+            <h4>Frequently Asked Questions:</h4>
+            <ul id="qa-list">
+                <li><a href="#" onclick="displayAnswer('How do I create an account?', '1. Go to the landing page. <br> 2. Click Sign Up. <br> 3. Fill in your name, email, employee ID, and password. <br> 4. Click Register and verify your email if prompted.')">How do I create an account?</a></li>
+                <li><a href="#" onclick="displayAnswer('How do I log in?', '1. Visit the login page. <br> 2. Enter your email and password. <br> 3. Click Login. <br> 4. If you forgot your password, use the Forgot Password option.')">How do I log in?</a></li>
+                <li><a href="#" onclick="displayAnswer('How can I reset my password?', '1. Go to the login page. <br> 2. Click Forgot Password. <br> 3. Enter your registered email. <br> 4. Check your email for a reset link and follow the steps.')">How can I reset my password?</a></li>
+                <li><a href="#" onclick="displayAnswer('How do I update my profile picture?', '1. Log into your account. <br> 2. Go to Profile Settings. <br> 3. Click Upload Picture. <br> 4. Choose your image and save changes.')">How do I update my profile picture?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to update my employee ID?', '1. Go to Profile Settings. <br> 2. Find the Employee ID field. <br> 3. Update the ID and save the changes.')">How to update my employee ID?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to file a complaint?', '1. Log in to your account. <br> 2. Go to File Complaint. <br> 3. Select the Department and Category. <br> 4. Type a clear description. <br> 5. Click Submit.')">How to file a complaint?</a></li>
+                <li><a href="#" onclick="displayAnswer('What to include in my complaint description?', '1. Clearly state the issue. <br> 2. Mention the department and category accurately. <br> 3. Add reference IDs or images if available. <br> 4. Keep the language polite and concise.')">What to include in my complaint description?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to track my complaint status?', '1. Log in to the system. <br> 2. Go to My Complaints. <br> 3. Check the status (Pending, In Progress, Resolved).')">How to track my complaint status?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to attach a document to my complaint?', '1. While filing the complaint, click Attach File. <br> 2. Browse and select your file. <br> 3. Submit the complaint with the attachment.')">How to attach a document to my complaint?</a></li>
+                <li><a href="#" onclick="displayAnswer('How do I receive email notifications?', '1. Ensure your email is verified in Profile Settings. <br> 2. Keep Email Notifications enabled. <br> 3. You will receive updates automatically.')">How do I receive email notifications?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to contact the support team?', '1. Use the Contact Us link on the dashboard. <br> 2. Fill the form with your query. <br> 3. Wait for the support team’s reply via email.')">How to contact the support team?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to edit a submitted complaint?', '1. Go to My Complaints. <br> 2. Select the complaint. <br> 3. If it’s still in Pending, click Edit. <br> 4. Make changes and resubmit.')">How to edit a submitted complaint?</a></li>
+                <li><a href="#" onclick="displayAnswer('What is the complaint ID?', '1. Each complaint is assigned a unique ID. <br> 2. Use this ID to track and reference your complaint.')">What is the complaint ID?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to delete a complaint?', '1. Go to My Complaints. <br> 2. Select the complaint. <br> 3. If it’s still in Pending, click Delete. <br> 4. Confirm the action.')">How to delete a complaint?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to mark a complaint as resolved?', '1. Go to My Complaints. <br> 2. Open the resolved complaint. <br> 3. Click Mark as Resolved if the issue is fixed.')">How to mark a complaint as resolved?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to update my email ID?', '1. Go to Profile Settings. <br> 2. Update your email ID. <br> 3. Verify the new email through the confirmation link.')">How to update my email ID?</a></li>
+                <li><a href="#" onclick="displayAnswer('What if I forget my employee ID?', '1. Contact your admin or HR department. <br> 2. Provide your name and registered email for verification.')">What if I forget my employee ID?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to use the AI helpdesk?', '1. Go to Helpdesk on the dashboard. <br> 2. Type your question in the chat box. <br> 3. Follow the step-by-step instructions provided.')">How to use the AI helpdesk?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to check complaint history?', '1. Log in to your account. <br> 2. Go to My Complaints. <br> 3. Browse through the list of all submitted complaints.')">How to check complaint history?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to report an urgent issue?', '1. While filing a complaint, select High Priority. <br> 2. Add a note describing urgency. <br> 3. Submit and inform your admin if needed.')">How to report an urgent issue?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to update my password?', '1. Log in to your account. <br> 2. Go to Settings → Change Password. <br> 3. Enter your old and new password. <br> 4. Save changes.')">How to update my password?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to log out safely?', '1. Click on your profile menu. <br> 2. Select Log Out. <br> 3. Ensure you close the browser on public computers.')">How to log out safely?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to receive status updates on my phone?', '1. Go to Notification Settings. <br> 2. Enable SMS Alerts if available. <br> 3. Ensure your mobile number is verified.')">How to receive status updates on my phone?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to escalate unresolved complaints?', '1. Go to My Complaints. <br> 2. Select the unresolved ticket. <br> 3. Click Escalate and provide details.')">How to escalate unresolved complaints?</a></li>
+                <li><a href="#" onclick="displayAnswer('How do admins resolve complaints?', '1. Log into the admin panel. <br> 2. Open the complaint dashboard. <br> 3. Review and update the status with remarks. <br> 4. Notify the user automatically.')">How do admins resolve complaints?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to view FAQs?', '1. Click Help → FAQs. <br> 2. Browse common questions and solutions.')">How to view FAQs?</a></li>
+                <li><a href="#" onclick="displayAnswer('What browsers are supported?', 'The system supports Chrome, Firefox, Edge, and Safari. Use the latest version for best performance.')">What browsers are supported?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to change notification preferences?', '1. Go to Notification Settings. <br> 2. Enable or disable email/SMS alerts as needed. <br> 3. Save your settings.')">How to change notification preferences?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to use attachments safely?', '1. Upload only relevant and virus-free files. <br> 2. Avoid large files above 10MB. <br> 3. Use supported formats like PDF, JPG, or PNG.')">How to use attachments safely?</a></li>
+                <li><a href="#" onclick="displayAnswer('How to give feedback on the platform?', '1. Go to Feedback on the dashboard. <br> 2. Fill in the form with comments or suggestions. <br> 3. Click Submit Feedback.')">How to give feedback on the platform?</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    const qaData = {
+        "how do i create an account?": "1. Go to the landing page. <br> 2. Click Sign Up. <br> 3. Fill in your name, email, employee ID, and password. <br> 4. Click Register and verify your email if prompted.",
+        "how do i log in?": "1. Visit the login page. <br> 2. Enter your email and password. <br> 3. Click Login. <br> 4. If you forgot your password, use the Forgot Password option.",
+        "how can i reset my password?": "1. Go to the login page. <br> 2. Click Forgot Password. <br> 3. Enter your registered email. <br> 4. Check your email for a reset link and follow the steps.",
+        "how do i update my profile picture?": "1. Log into your account. <br> 2. Go to Profile Settings. <br> 3. Click Upload Picture. <br> 4. Choose your image and save changes.",
+        "how to update my employee id?": "1. Go to Profile Settings. <br> 2. Find the Employee ID field. <br> 3. Update the ID and save the changes.",
+        "how to file a complaint?": "1. Log in to your account. <br> 2. Go to File Complaint. <br> 3. Select the Department and Category. <br> 4. Type a clear description. <br> 5. Click Submit.",
+        "what to include in my complaint description?": "1. Clearly state the issue. <br> 2. Mention the department and category accurately. <br> 3. Add reference IDs or images if available. <br> 4. Keep the language polite and concise.",
+        "how to track my complaint status?": "1. Log in to the system. <br> 2. Go to My Complaints. <br> 3. Check the status (Pending, In Progress, Resolved).",
+        "how to attach a document to my complaint?": "1. While filing the complaint, click Attach File. <br> 2. Browse and select your file. <br> 3. Submit the complaint with the attachment.",
+        "how do i receive email notifications?": "1. Ensure your email is verified in Profile Settings. <br> 2. Keep Email Notifications enabled. <br> 3. You will receive updates automatically.",
+        "how to contact the support team?": "1. Use the Contact Us link on the dashboard. <br> 2. Fill the form with your query. <br> 3. Wait for the support team’s reply via email.",
+        "how to edit a submitted complaint?": "1. Go to My Complaints. <br> 2. Select the complaint. <br> 3. If it’s still in Pending, click Edit. <br> 4. Make changes and resubmit.",
+        "what is the complaint id?": "1. Each complaint is assigned a unique ID. <br> 2. Use this ID to track and reference your complaint.",
+        "how to delete a complaint?": "1. Go to My Complaints. <br> 2. Select the complaint. <br> 3. If it’s still in Pending, click Delete. <br> 4. Confirm the action.",
+        "how to mark a complaint as resolved?": "1. Go to My Complaints. <br> 2. Open the resolved complaint. <br> 3. Click Mark as Resolved if the issue is fixed.",
+        "how to update my email id?": "1. Go to Profile Settings. <br> 2. Update your email ID. <br> 3. Verify the new email through the confirmation link.",
+        "what if i forget my employee id?": "1. Contact your admin or HR department. <br> 2. Provide your name and registered email for verification.",
+        "how to use the ai helpdesk?": "1. Go to Helpdesk on the dashboard. <br> 2. Type your question in the chat box. <br> 3. Follow the step-by-step instructions provided.",
+        "how to check complaint history?": "1. Log in to your account. <br> 2. Go to My Complaints. <br> 3. Browse through the list of all submitted complaints.",
+        "how to report an urgent issue?": "1. While filing a complaint, select High Priority. <br> 2. Add a note describing urgency. <br> 3. Submit and inform your admin if needed.",
+        "how to update my password?": "1. Log in to your account. <br> 2. Go to Settings → Change Password. <br> 3. Enter your old and new password. <br> 4. Save changes.",
+        "how to log out safely?": "1. Click on your profile menu. <br> 2. Select Log Out. <br> 3. Ensure you close the browser on public computers.",
+        "how to receive status updates on my phone?": "1. Go to Notification Settings. <br> 2. Enable SMS Alerts if available. <br> 3. Ensure your mobile number is verified.",
+        "how to escalate unresolved complaints?": "1. Go to My Complaints. <br> 2. Select the unresolved ticket. <br> 3. Click Escalate and provide details.",
+        "how do admins resolve complaints?": "1. Log into the admin panel. <br> 2. Open the complaint dashboard. <br> 3. Review and update the status with remarks. <br> 4. Notify the user automatically.",
+        "how to view faqs?": "1. Click Help → FAQs. <br> 2. Browse common questions and solutions.",
+        "what browsers are supported?": "The system supports Chrome, Firefox, Edge, and Safari. Use the latest version for best performance.",
+        "how to change notification preferences?": "1. Go to Notification Settings. <br> 2. Enable or disable email/SMS alerts as needed. <br> 3. Save your settings.",
+        "how to use attachments safely?": "1. Upload only relevant and virus-free files. <br> 2. Avoid large files above 10MB. <br> 3. Use supported formats like PDF, JPG, or PNG.",
+        "how to give feedback on the platform?": "1. Go to Feedback on the dashboard. <br> 2. Fill in the form with comments or suggestions. <br> 3. Click Submit Feedback."
+    };
+
+    function toggleHelpdesk() {
+        const helpdeskBody = document.querySelector('.ai-helpdesk-body');
+        const toggleButton = document.querySelector('.ai-helpdesk-toggle');
+        if (helpdeskBody.style.display === 'none' || helpdeskBody.style.display === '') {
+            helpdeskBody.style.display = 'block';
+            toggleButton.textContent = '-';
+        } else {
+            helpdeskBody.style.display = 'none';
+            toggleButton.textContent = '+';
+        }
+    }
+
+    function sendQuery() {
+        const userQueryInput = document.getElementById('user-query');
+        const chatWindow = document.querySelector('.ai-helpdesk-chat-window');
+        const query = userQueryInput.value.trim();
+
+        if (query) {
+            // Add user message to chat window
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.classList.add('chat-message', 'user-message');
+            userMessageDiv.innerHTML = `<p>${query}</p>`;
+            chatWindow.appendChild(userMessageDiv);
+
+            // Get AI response
+            const lowerCaseQuery = query.toLowerCase();
+            let answer = qaData[lowerCaseQuery] || "I'm sorry, I don't have an answer for that. Please try rephrasing your question or contact support.";
+
+            // Add bot message to chat window
+            const botMessageDiv = document.createElement('div');
+            botMessageDiv.classList.add('chat-message', 'bot-message');
+            botMessageDiv.innerHTML = `<p>${answer}</p>`;
+            chatWindow.appendChild(botMessageDiv);
+
+            // Clear input and scroll to bottom
+            userQueryInput.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    }
+
+    function displayAnswer(question, answer) {
+        const chatWindow = document.querySelector('.ai-helpdesk-chat-window');
+        
+        // Add question as user message
+        const userMessageDiv = document.createElement('div');
+        userMessageDiv.classList.add('chat-message', 'user-message');
+        userMessageDiv.innerHTML = `<p>${question}</p>`;
+        chatWindow.appendChild(userMessageDiv);
+
+        // Add answer as bot message
+        const botMessageDiv = document.createElement('div');
+        botMessageDiv.classList.add('chat-message', 'bot-message');
+        botMessageDiv.innerHTML = `<p>${answer}</p>`;
+        chatWindow.appendChild(botMessageDiv);
+
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    // Allow sending query with Enter key
+    document.getElementById('user-query').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendQuery();
+        }
+    });
+</script>

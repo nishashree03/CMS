@@ -1,0 +1,44 @@
+<li class="nav-item">
+    <a href="{% url 'public_dashboard' %}" class="nav-link {% if request.path == '/public_dashboard/' %}active{% endif %}">
+        <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+    </a>
+</li>
+<li class="nav-item">
+    <a href="{% url 'user_profile' %}" class="nav-link {% if request.path == '/profile/' %}active{% endif %}">
+        <i class="fas fa-user mr-2"></i> Profile
+    </a>
+</li>
+<li class="nav-item">
+    <a href="#usersSubmenu" data-toggle="collapse" aria-expanded="{% if 'admin_users' in request.path or 'admin_engineers' in request.path %}true{% else %}false{% endif %}" class="nav-link dropdown-toggle {% if 'admin_users' in request.path or 'admin_engineers' in request.path %}active{% endif %}">
+        <i class="fas fa-users mr-2"></i>Users
+    </a>
+    <div class="collapse {% if 'admin_users' in request.path or 'admin_engineers' in request.path %}show{% endif %}" id="usersSubmenu">
+        <ul class="nav flex-column pl-4">
+            <li class="nav-item">
+                <a href="{% url 'all_users' %}" class="nav-link {% if request.path == '/admin_users/' %}active{% endif %}">
+                    <i class="fas fa-user-friends mr-2"></i>All Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'all_engineers' %}" class="nav-link {% if request.path == '/admin_engineers/' %}active{% endif %}">
+                    <i class="fas fa-user-cog mr-2"></i>Engineers
+                </a>
+            </li>
+        </ul>
+    </div>
+</li>
+<li class="nav-item">
+    <a href="{% url 'reports' %}" class="nav-link">
+        <i class="fas fa-chart-bar mr-2"></i> Reports
+    </a>
+</li>
+<li class="nav-item">
+    <a href="{% url 'manage_complaints' %}" class="nav-link {% if request.path == '/manage_complaints/' %}active{% endif %}">
+        <i class="fas fa-tasks mr-2"></i> Manage Complaints
+    </a>
+</li>
+<li class="nav-item">
+    <a href="{% url 'admin_chat' %}" class="nav-link {% if '/admin_chat/' in request.path %}active{% endif %}">
+        <i class="fas fa-comments mr-2"></i> Messages
+    </a>
+</li>

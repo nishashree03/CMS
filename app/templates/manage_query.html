@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Complaints - Fixora{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding-left: 270px; min-height: 100vh; background-color: #f8f9fc;">
+    <div class="d-flex align-items-center justify-content-between mb-4 pt-4">
+        <h1 class="h3 mb-0 text-gray-800">My Complaints</h1>
+        <a href="{% url 'send_query' %}" class="btn btn-primary">
+            <i class="fas fa-plus-circle me-2"></i> New Complaint
+        </a>
+    </div>
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Complaint History</h6>
+            <div class="input-group" style="width: 300px;">
+                <!-- <input type="text" class="form-control" placeholder="Search complaints..." id="searchInput">
+                <button class="btn btn-outline-secondary" type="button">
+                    <i class="fas fa-search"></i>
+                </button> -->
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="complaintsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>REFERENCE</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>DETAILS</th>
+                            <th>IMAGE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in complaints %}
+                        <tr>
+                            <td>#{{ complaint.reference_id }}</td>
+                            <td>
+                                <span class="text-primary fw-bold">{{ complaint.service_id }}</span>
+                            </td>
+                            <td>{{ complaint.date|date:"M d, Y" }}</td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold">{{ complaint.area }}</span>
+                                    <small class="text-muted">{{ complaint.msg|truncatechars:50 }}</small>
+                                </div>
+                            </td>
+             
+                            <td>
+                                {% if complaint.video %}
+                                <a href="/media/{{ complaint.video }}" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-play-circle text-primary" style="font-size: 1.25rem;"></i>
+                                </a>
+                                {% else %}
+                                <span class="text-muted" style="opacity: 0.5; cursor: not-allowed;">
+                                    <i class="fas fa-ban" style="font-size: 1rem;"></i>
+                                </span>
+                                {% endif %}
+                            </td>
+                            
+                            <td>
+                                {% if complaint.status == 'Pending' %}
+                                <span class="status-badge" style="background-color: #ffc107; color: #212529; padding: 0.35em 0.65em; border-radius: 10rem; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; display: inline-block;">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'Progress' %}
+                                <span class="status-badge" style="background-color: #17a2b8; color: white; padding: 0.35em 0.65em; border-radius: 10rem; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; display: inline-block;">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'Completed' %}
+                                <span class="status-badge" style="background-color: #28a745; color: white; padding: 0.35em 0.65em; border-radius: 10rem; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; display: inline-block;">{{ complaint.status }}</span>
+                                {% elif complaint.status == 'Cancelled' %}
+                                <span class="status-badge" style="background-color: #dc3545; color: white; padding: 0.35em 0.65em; border-radius: 10rem; font-size: 0.75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; display: inline-block;">{{ complaint.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">
+                                <div class="d-flex flex-column align-items-center">
+                                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">No complaints found</h5>
+                                    <p class="text-muted">You haven't filed any complaints yet.</p>
+                                    <a href="{% url 'send_query' %}" class="btn btn-primary mt-2">
+                                        <i class="fas fa-plus me-2"></i>File a Complaint
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            {% if complaints.has_other_pages %}
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if complaints.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ complaints.previous_page_number }}" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for i in complaints.paginator.page_range %}
+                        {% if complaints.number == i %}
+                        <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                        {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if complaints.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ complaints.next_page_number }}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Complaint Details Modal -->
+<!-- <div class="modal fade" id="complaintModal" tabindex="-1" aria-labelledby="complaintModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="complaintModalLabel">Complaint Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Reference ID</p>
+                        <p class="fw-bold" id="modal-reference">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Status</p>
+                        <p><span class="badge" id="modal-status">-</span></p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Category</p>
+                        <p class="fw-bold" id="modal-category">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Date</p>
+                        <p class="fw-bold" id="modal-date">-</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="mb-1 text-muted">Location</p>
+                    <p class="fw-bold" id="modal-address">-</p>
+                </div>
+                <div class="mb-3">
+                    <p class="mb-1 text-muted">Message</p>
+                    <div class="border rounded p-3 bg-light">
+                        <p id="modal-message" class="mb-0">-</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="mb-1 text-muted">Admin Response</p>
+                    <div class="border rounded p-3 bg-light">
+                        <p id="modal-comment" class="mb-0">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .table {
+        margin-bottom: 0;
+    }
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+    }
+    .table td {
+        vertical-align: middle;
+        padding: 1rem 0.75rem;
+    }
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.4em 0.8em;
+        font-weight: 600;
+        border-radius: 0.25rem;
+    }
+    .card {
+        border: none;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+    }
+    .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    .btn-outline-primary {
+        border-width: 1px;
+    }
+    .pagination .page-link {
+        color: #4e73df;
+    }
+    .pagination .page-item.active .page-link {
+        background-color: #4e73df;
+        border-color: #4e73df;
+    }
+    .status-badge {
+        min-width: 90px;
+        display: inline-block;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Handle complaint details modal
+        var complaintModal = document.getElementById('complaintModal');
+        if (complaintModal) {
+            complaintModal.addEventListener('show.bs.modal', function (event) {
+                var button = event.relatedTarget;
+                
+                // Extract info from data-* attributes
+                var reference = button.getAttribute('data-reference');
+                var category = button.getAttribute('data-category');
+                var status = button.getAttribute('data-status');
+                var date = button.getAttribute('data-date');
+                var address = button.getAttribute('data-address');
+                var message = button.getAttribute('data-message');
+                var comment = button.getAttribute('data-comment');
+                
+                // Update the modal's content
+                document.getElementById('modal-reference').textContent = '#' + reference;
+                document.getElementById('modal-category').textContent = category;
+                document.getElementById('modal-date').textContent = date;
+                document.getElementById('modal-address').textContent = address;
+                document.getElementById('modal-message').textContent = message;
+                document.getElementById('modal-comment').textContent = comment;
+                
+                // Update status badge
+                var statusBadge = document.getElementById('modal-status');
+                statusBadge.textContent = status;
+                statusBadge.className = 'badge ';
+                
+                // Set appropriate badge class based on status
+                if (status === 'Pending') {
+                    statusBadge.classList.add('bg-warning', 'text-dark');
+                } else if (status === 'Progress') {
+                    statusBadge.classList.add('bg-info');
+                } else if (status === 'Completed') {
+                    statusBadge.classList.add('bg-success');
+                } else if (status === 'Cancelled') {
+                    statusBadge.classList.add('bg-danger');
+                }
+            });
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#complaintsTable tbody tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

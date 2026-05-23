@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamline Your Complaint Management</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .hero-section {
+            background-color: #e0f2f7;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0) 70%);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons .btn {
+            margin: 10px;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1em;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .hero-buttons .btn-outline-primary {
+            color: #007bff;
+            border-color: #007bff;
+        }
+
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+            background-color: #fff;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 0 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5em;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .features-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #f4f7f6;
+        }
+
+        .features-section h2 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 50px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .feature-item h4 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .feature-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background-color: #e0f2f7;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0) 70%);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8em;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links div {
+            margin: 0 20px;
+            text-align: left;
+        }
+
+        .footer-links h5 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Streamline Your Complaint Management</h1>
+            <p>Transform how you handle customer complaints with our intelligent and user-friendly management system.
+                From filing to resolution, we've got you covered.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'public_register_with_slash' %}" class="btn btn-primary">Start Your Free Trial</a>
+                <a href="#" class="btn btn-outline-primary">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="stats-section">
+        <div class="stat-item">
+            <h3>99.9%</h3>
+            <p>Uptime Guarantee</p>
+        </div>
+        <div class="stat-item">
+            <h3>&lt; 2min</h3>
+            <p>Average Response</p>
+        </div>
+        <div class="stat-item">
+            <h3>10K+</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h3>4.9/5</h3>
+            <p>Customer Rating</p>
+        </div>
+    </section> -->
+
+    <section class="features-section">
+        <h2>Everything You Need to Manage Complaints</h2>
+        <p>Our comprehensive platform provides all the tools you need to handle complaints efficiently and
+            professionally.</p>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h4>Secure & Reliable</h4>
+                <p>Bank-level security with real-time encryption for all your complaint data.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Lightning Fast</h4>
+                <p>Process complaints in real-time with automated routing and instant notifications.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Role-Based Access</h4>
+                <p>Tailored dashboards for users, engineers, and administrators with proper permissions.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Smart Communication</h4>
+                <p>Built-in messaging system with automated status updates and notifications.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Advanced Analytics</h4>
+                <p>Comprehensive reporting and analytics to track performance and trends.</p>
+            </div>
+            <div class="feature-item">
+                <h4>AI Helpdesk</h4>
+                <p>24/7 AI-powered support to resolve common issues quickly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Join Thousands of Satisfied Customers</h2>
+            <p>Start managing your complaints more effectively today. No setup fees, no long-term contracts.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'public_register_with_slash' %}" class="btn btn-primary">Start Your Free Trial</a>
+                <a href="#" class="btn btn-outline-primary">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 ComplaintFlow Pro. All rights reserved.</p>
+            <div class="footer-links">
+                <div>
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Status</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
