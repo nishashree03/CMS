@@ -132,13 +132,17 @@ http://127.0.0.1:8000/
 ## 📸 Screenshots
 
 - Login Page
-- Registration Page
-- User Dashboard
 - Admin Dashboard
 - Complaint Form
-- Complaint Status Page
+- Engineer Dashboard
+- User Dashboard
+<img width="1351" height="638" alt="login page" src="https://github.com/user-attachments/assets/c9e5b59e-0777-4ea0-ad41-02a214397127" />
+<img width="1452" height="664" alt="admin-dashboard" src="https://github.com/user-attachments/assets/5ae4ea0e-c84b-4be6-b7ed-ea1cf23659dc" />
+<img width="1365" height="641" alt="user-file complaint" src="https://github.com/user-attachments/assets/05dbe47a-b0ac-4f0c-928c-9ea4840e1aae" />
+<img width="1364" height="637" alt="engineer dashboard" src="https://github.com/user-attachments/assets/b3cc6e7e-de22-43eb-8ee1-2b23f4a759de" />
+<img width="1363" height="644" alt="user dashboard" src="https://github.com/user-attachments/assets/5dffdc4e-0561-4e0f-908d-0cb9d96e6299" />
 
-(Add screenshots here.)
+
 
 ---
 
